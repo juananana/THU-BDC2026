@@ -55,9 +55,12 @@ sh test.sh
 快速回归：
 
 ```bash
-.venv/bin/python -m unittest -v test.test_regressions
+.venv/bin/python -m unittest discover -s test -p 'test_regressions.py' -v
 .venv/bin/python test/score_self.py
 ```
+
+`test/score_self.py` 仅适用于 `data/test.csv` 覆盖预测组合中每只股票后续完整
+5 个交易日的历史回放；对尚无未来标签的正式提交结果只执行格式与组合合法性校验。
 
 真实数据小规模训练—预测烟测：
 

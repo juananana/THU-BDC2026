@@ -42,21 +42,21 @@ config = {
     # 混合精度训练 (AMP)，显存减半，4GB显卡也能跑batch=2~4
     'use_amp': True,
 
-    # 推理时权重分配的 softmax 温度：越小越集中（接近 max=1），越大越均匀（趋近等权0.2）
-    # 两个非重叠滚动窗口上，0.2 比等权或温度 1.0 更稳健。
-    'predict_temperature': 0.2,
+    # 三个非重叠 CUDA 滚动窗口的三模型集成结果显示，近等权配置
+    # 比集中持仓具有更高的跨窗口均值和更小的最差窗口回撤。
+    'predict_temperature': 100.0,
 
     # --- 推理后处理策略 ---
     # 候选池大小：从模型排名 Top-N 中做二次筛选，再取最终 Top5
-    'candidate_pool_size': 15,
+    'candidate_pool_size': 30,
 
     # 多因子评分模式（启用后替代简单筛选，对候选池各因子 z-score 后加权融合）
     'enable_multi_factor': True,
     # 模型分数在综合评分中的权重（因子只做微调，ML 主导决策）
-    'multi_factor_model_weight': 0.65,
+    'multi_factor_model_weight': 0.80,
     'multi_factor_momentum_weight': 0.10,   # 近5日动量
     'multi_factor_reversal_weight': 0.00,   # 反转（与动量重叠，关闭）
-    'multi_factor_volatility_weight': 0.20, # 波动率（逆向，低波更优）
+    'multi_factor_volatility_weight': 0.05, # 波动率（逆向，低波更优）
     'multi_factor_liquidity_weight': 0.02,  # 换手率（中性，极端值扣分）
     'multi_factor_volume_weight': 0.03,     # 成交量比（中性，极端值扣分）
 
